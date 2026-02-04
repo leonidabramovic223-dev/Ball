@@ -1,0 +1,275 @@
+[gd_scene load_steps=10 format=3 uid="uid://clevel10"]
+
+[ext_resource type="Script" path="res://scenes/levels/base_level.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://c6dqfrvp1xh2g" path="res://scenes/enemies/base_enemy.tscn" id="2_enemy"]
+[ext_resource type="PackedScene" uid="uid://c8dqgrvp2yh3h" path="res://scenes/enemies/enemy_shooter.tscn" id="3_shooter"]
+[ext_resource type="PackedScene" uid="uid://d9eqhswp3zi4i" path="res://scenes/enemies/enemy_fast.tscn" id="4_fast"]
+[ext_resource type="PackedScene" uid="uid://bsh87dkpq5nvl" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" uid="uid://ctvq2h4g5xfr8" path="res://scenes/main/pause_menu.tscn" id="6_pause"]
+[ext_resource type="PackedScene" uid="uid://ckv5r2n8pmhy5" path="res://scenes/pickups/health_pickup.tscn" id="7_health"]
+[ext_resource type="PackedScene" uid="uid://dlv6r3n9qniz6" path="res://scenes/pickups/shield_pickup.tscn" id="8_shield"]
+[ext_resource type="PackedScene" uid="uid://env7s4o0roj7j" path="res://scenes/obstacles/obstacle.tscn" id="9_obstacle"]
+
+[node name="Level10" type="Node2D"]
+script = ExtResource("1_level")
+level_number = 10
+enemy_speed_multiplier = 1.6
+enemies_can_shoot = true
+shoot_interval_multiplier = 0.6
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.01, 0.08, 1)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Enemy1" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(80, 50)
+speed = 140.0
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(180, 80)
+speed = 145.0
+
+[node name="Enemy3" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(280, 60)
+speed = 150.0
+
+[node name="Enemy4" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(380, 90)
+speed = 145.0
+
+[node name="Enemy5" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(480, 55)
+speed = 140.0
+
+[node name="Enemy6" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(580, 75)
+speed = 150.0
+
+[node name="Enemy7" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(680, 65)
+speed = 145.0
+
+[node name="Enemy8" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(780, 85)
+speed = 140.0
+
+[node name="Enemy9" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(880, 50)
+speed = 150.0
+
+[node name="Enemy10" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1040, 80)
+speed = 145.0
+
+[node name="Enemy11" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1140, 60)
+speed = 140.0
+
+[node name="Enemy12" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1240, 90)
+speed = 145.0
+
+[node name="Enemy13" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1340, 55)
+speed = 150.0
+
+[node name="Enemy14" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1440, 75)
+speed = 145.0
+
+[node name="Enemy15" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1540, 65)
+speed = 140.0
+
+[node name="Enemy16" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1640, 85)
+speed = 145.0
+
+[node name="Enemy17" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1740, 50)
+speed = 150.0
+
+[node name="Enemy18" parent="Enemies" instance=ExtResource("2_enemy")]
+position = Vector2(1840, 70)
+speed = 145.0
+
+[node name="Shooter1" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(150, 260)
+speed = 80.0
+shoot_interval = 1.0
+
+[node name="Shooter2" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(350, 240)
+speed = 75.0
+shoot_interval = 1.1
+
+[node name="Shooter3" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(550, 280)
+speed = 80.0
+shoot_interval = 0.9
+
+[node name="Shooter4" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(750, 250)
+speed = 75.0
+shoot_interval = 1.0
+
+[node name="Shooter5" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(960, 270)
+speed = 80.0
+shoot_interval = 1.1
+
+[node name="Shooter6" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(1170, 245)
+speed = 75.0
+shoot_interval = 1.0
+
+[node name="Shooter7" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(1370, 265)
+speed = 80.0
+shoot_interval = 0.9
+
+[node name="Shooter8" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(1570, 255)
+speed = 75.0
+shoot_interval = 1.0
+
+[node name="Shooter9" parent="Enemies" instance=ExtResource("3_shooter")]
+position = Vector2(1770, 275)
+speed = 80.0
+shoot_interval = 1.1
+
+[node name="Fast1" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(100, -70)
+speed = 260.0
+
+[node name="Fast2" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(300, -130)
+speed = 255.0
+
+[node name="Fast3" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(500, -90)
+speed = 265.0
+
+[node name="Fast4" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(700, -150)
+speed = 260.0
+
+[node name="Fast5" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(900, -80)
+speed = 255.0
+
+[node name="Fast6" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(1100, -140)
+speed = 265.0
+
+[node name="Fast7" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(1300, -100)
+speed = 260.0
+
+[node name="Fast8" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(1500, -160)
+speed = 255.0
+
+[node name="Fast9" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(1700, -85)
+speed = 265.0
+
+[node name="Fast10" parent="Enemies" instance=ExtResource("4_fast")]
+position = Vector2(1850, -120)
+speed = 260.0
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="HealthPickup1" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(100, 420)
+
+[node name="HealthPickup2" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(300, 490)
+
+[node name="HealthPickup3" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(500, 440)
+
+[node name="HealthPickup4" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(700, 510)
+
+[node name="HealthPickup5" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(900, 450)
+
+[node name="HealthPickup6" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(1100, 500)
+
+[node name="HealthPickup7" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(1300, 430)
+
+[node name="HealthPickup8" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(1500, 480)
+
+[node name="HealthPickup9" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(1700, 460)
+
+[node name="HealthPickup10" parent="Pickups" instance=ExtResource("7_health")]
+position = Vector2(1850, 520)
+
+[node name="ShieldPickup1" parent="Pickups" instance=ExtResource("8_shield")]
+position = Vector2(200, 340)
+
+[node name="ShieldPickup2" parent="Pickups" instance=ExtResource("8_shield")]
+position = Vector2(500, 360)
+
+[node name="ShieldPickup3" parent="Pickups" instance=ExtResource("8_shield")]
+position = Vector2(800, 330)
+
+[node name="ShieldPickup4" parent="Pickups" instance=ExtResource("8_shield")]
+position = Vector2(1120, 350)
+
+[node name="ShieldPickup5" parent="Pickups" instance=ExtResource("8_shield")]
+position = Vector2(1420, 340)
+
+[node name="ShieldPickup6" parent="Pickups" instance=ExtResource("8_shield")]
+position = Vector2(1720, 360)
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Obstacle1" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(150, 650)
+
+[node name="Obstacle2" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(300, 700)
+
+[node name="Obstacle3" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(450, 660)
+
+[node name="Obstacle4" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(600, 710)
+
+[node name="Obstacle5" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(750, 670)
+
+[node name="Obstacle6" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(900, 720)
+
+[node name="Obstacle7" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(1020, 680)
+
+[node name="Obstacle8" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(1170, 700)
+
+[node name="Obstacle9" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(1320, 660)
+
+[node name="Obstacle10" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(1470, 710)
+
+[node name="Obstacle11" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(1620, 680)
+
+[node name="Obstacle12" parent="Obstacles" instance=ExtResource("9_obstacle")]
+position = Vector2(1770, 720)
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_pause")]

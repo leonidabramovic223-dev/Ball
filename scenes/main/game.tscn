@@ -1,0 +1,69 @@
+[gd_scene load_steps=10 format=3 uid="uid://bp3k7lx8q2fqr"]
+
+[ext_resource type="Script" path="res://scenes/main/game.gd" id="1_game"]
+[ext_resource type="PackedScene" uid="uid://dpr85snfkrjc8" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://c6dqfrvp1xh2g" path="res://scenes/enemies/base_enemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" uid="uid://bsh87dkpq5nvl" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://ctvq2h4g5xfr8" path="res://scenes/main/pause_menu.tscn" id="5_pause"]
+[ext_resource type="PackedScene" uid="uid://c8dqgrvp2yh3h" path="res://scenes/enemies/enemy_shooter.tscn" id="6_shooter"]
+[ext_resource type="PackedScene" uid="uid://d9eqhswp3zi4i" path="res://scenes/enemies/enemy_fast.tscn" id="7_fast"]
+[ext_resource type="PackedScene" uid="uid://ckv5r2n8pmhy5" path="res://scenes/pickups/health_pickup.tscn" id="8_health"]
+[ext_resource type="PackedScene" uid="uid://dlv6r3n9qniz6" path="res://scenes/pickups/shield_pickup.tscn" id="9_shield"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.05, 0.1, 1)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(960, 900)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Enemy1" parent="Enemies" instance=ExtResource("3_enemy")]
+position = Vector2(300, 100)
+speed = 80.0
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("3_enemy")]
+position = Vector2(600, 50)
+speed = 100.0
+
+[node name="Enemy3" parent="Enemies" instance=ExtResource("3_enemy")]
+position = Vector2(900, 80)
+speed = 90.0
+
+[node name="Shooter1" parent="Enemies" instance=ExtResource("6_shooter")]
+position = Vector2(1200, 150)
+
+[node name="Shooter2" parent="Enemies" instance=ExtResource("6_shooter")]
+position = Vector2(1500, 100)
+
+[node name="Fast1" parent="Enemies" instance=ExtResource("7_fast")]
+position = Vector2(400, -50)
+
+[node name="Fast2" parent="Enemies" instance=ExtResource("7_fast")]
+position = Vector2(1100, -100)
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="HealthPickup1" parent="Pickups" instance=ExtResource("8_health")]
+position = Vector2(500, 500)
+
+[node name="HealthPickup2" parent="Pickups" instance=ExtResource("8_health")]
+position = Vector2(1400, 600)
+
+[node name="ShieldPickup1" parent="Pickups" instance=ExtResource("9_shield")]
+position = Vector2(960, 400)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause")]
+
+[node name="EnemySpawnTimer" type="Timer" parent="."]
+wait_time = 2.0
